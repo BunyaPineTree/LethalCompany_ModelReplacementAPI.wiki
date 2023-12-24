@@ -4,12 +4,17 @@ After seeing that the boneMap.json method was simply too cumbersome and confusin
 Requirements
 -
 * The [Unity 2022.3.9f1 editor](https://unity.com/releases/editor/whats-new/2022.3.9)
-* The [ModelReplacementAPI unitypackage](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/releases/tag/Release/Latest)
 * A rigged 3D model with human shaped armature, preferably as FBX
 
-Using the unitypackage
+Workflow and Model Setup
 -
-After you have installed the unity editor and created a new 3D project, drag the unitypackage at the link into your project's assets section and import everything. Two things of note after this is the new button on the toolbar and the ModelReplacementAPI folder, which is where your prefabs will be stored after you build them into an assetbundle.
+After you have installed the unity editor and created a new 3D HDRP project, (it is important that it is HDRP) enter the package manager via the `Window/Package Manager` button on your taskbar. Click on the + in the upper left, and click `Add package from git URL..`
+<p align="center">
+  <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img201.png">
+</p>
+
+
+Enter `https://github.com/BunyaPineTree/LethalCompany_ModelReplacementSDK.git#upm` and click Add. This will import the ModelReplacementSDK package into your unity project. 
 
 <p align="center">
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img1.png">
@@ -37,6 +42,12 @@ Ensure that all of your bones are correctly mapped to the avatar. In the Scout's
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img5.png">
 </p>
 
+Additionally, ensure that your model is in a T-pose (rather than A-Pose) with palms facing downwards. Your model's rotation offsets will have a higher fidelity the closer your mode's T-Pose is to the Scavenger's.
+
+<p align="center">
+  <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img202.png">
+</p>
+
 Once finished click Apply and exit. Drag your model out of the hierarchy view back into the Assets section to create a new prefab of your model. Preparation is complete and you can now configure your model for use in ModelReplacementAPI. Select your model's prefab in the hierarchy view and click `ModelReplacementAPI/Setup Model`.
 
 <p align="center">
@@ -48,19 +59,18 @@ This will do the following
 * Places a `Rotation Offset` component on each HumanBodyBone on your model (these are the same bones as in your humanoid avatar) so long as it has a corresponding bone on the base game player model.  
 * Instantiates two different version of the base game player prefab, and a circular base and indicator to help in positioning your model. 
 * Rescales your model to the same height as the base game player prefab.
-* Automatically sets rotation offsets for all of the human bones on your model, excluding the hands, which are invariably messed up by this process.
+* Automatically sets position offset and rotation offsets for all of the human bones on your model.
+* __**(Note that these images were taken before we learned how to map hand rotations correctly. Your model's hands should not look like this, but the vast majority of this guide is still relevant.)**__
  
 <p align="center">
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img7.png">
 </p>
 
-At this point your model will require additional setup that I haven't been able to reliably make scripts for. You will have to: 
-* Set your character's position offset such that they are standing on the platform, with the center indicator going through the approximate centermost position of their body
-* Set any rotation offsets that weren't automatically set well via scripts.
-* Set the rotation offsets for your hands and fingers. 
-* Position the item to be properly held in your hand. 
+At this point you can manually
+* Set any rotation offsets that weren't automatically set well via scripts, or change your character's position offset.
+* Position the item's position to be properly held in your hand. It is likely that you will have to see the results in game to fine tune this.  
 
-This can be done in the following ways:
+This can be achieved in the following ways:
 
 * When you have the gameobject that holds the `ModelReplacementAPI Properties` component selected, the handles are overridden to set player model and item offsets.  
 
@@ -70,19 +80,19 @@ This can be done in the following ways:
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img8.png">
 </p>
 
-  * When in rotation mode, you can adjust the item's rotational offset.
+  * ~~When in rotation mode, you can adjust the item's rotational offset.~~ Item rotation offsets are currently disabled, however item rotation is managed via script in game. In the future we may set item specific rotation offsets for fine tuning. 
 
 <p align="center">
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img9.png">
 </p>
 
-  * When in scale mode, you will be able to adjust the model's scale in proportion to the base game player model, but this doesn't work at the moment and will mess up your model so don't do it. 
+  * When in scale mode, you will be able to adjust your model's scale in proportion to the scavenger.
 
 <p align="center">
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img10.png">
 </p>
 
-  * Note that these handles don't work correctly for all models for reasons unknown to me. If your model doesn't work with them, you can always set your offsets manually in the `ModelReplacementAPI Properties` component
+  * Note that offsets can always be set manually in the `ModelReplacementAPI Properties` component
 
 <p align="center">
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img11.png">
@@ -94,6 +104,8 @@ This can be done in the following ways:
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img12.png">
 </p>
 
+**(This section has been outdated since we figured out how to map hand rotations, but may still be useful so I will leave it in)**
+-
 * Adjusting hand bone rotations is done in the same way as all others, but requires special note. If you click on the `Render Player` bool on your `ModelReplacementAPI Properties` component it will render the player prefab whose pose you are copying. You want your hands and fingers to have the same orientation as the copied player model's hands, with palms facing forward and thumbs upwards.
   * Despite the fact that the third segment of your fingers will not have have a `Rotation Offset`(Because the base game model only has two segments) you may still need to modify its rotation to make things work. 
   * Note that if your unity project does not have HDRP shaders setup the player prefab, and item, will be purple
@@ -119,14 +131,17 @@ This can be done in the following ways:
 
 * The player is going to take on a wonky pose in play mode, but you can click 'Render Player` to verify that your model replacement is in the same pose. Note that changes made in play mode do not carry over after you exit play mode. 
 
-Finally it is time to put your model in an assetbundle. The unitypackage comes build in with the ability to create them, so there is no need to download an additional script. 
+Packaging for use in Visual Studio
+-
+Finally it is time to put your model in an assetbundle. The unitypackage comes built in with the ability to create them, so there is no need to download an additional script. 
 On your `ModelReplacementAPI Properties` component fill in your Asset Bundle Name, and add something (like Prefab) to the end of your Asset Name to ensure there are no collisions when you access it in your mod. After that is done click the build assetbundles button. 
 
 <p align="center">
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img17.png">
 </p>
 
-Your assetbundle will be placed in `Assets/AssetBundles`, and your configured prefab will be placed in `Assets/ModelReplacementAPI/AssetsToBuild`
+Your assetbundle will be placed in `Assets/AssetBundles`, and your configured prefab will be placed in `Assets/ModelReplacementSDK/AssetsToBuild`
+See [the page on Visual Studio](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/Project-Setup) for a brief walkthrough on how to use your assetbundle in the example project. 
  
 
 
