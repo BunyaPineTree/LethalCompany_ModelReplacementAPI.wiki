@@ -1,5 +1,5 @@
 # Using the ModelReplacementAPI Unity Workflow
-After seeing that the boneMap.json method was simply too cumbersome and confusing for some, and also that there was little chance of non-humanoid character mods working well, it was decided to get rid of the bonemaps and switch over to a system that leverages Unity Humanoid Model systems instead. To facilitate this I have made a basic unity package that can configure a model, allow for adjustments, and build it into an assetbundle for use in your project. 
+After seeing that the boneMap.json method was simply too cumbersome and confusing for some, and also that there was little chance of non-humanoid character mods working well, it was decided to get rid of the bonemaps and switch over to a system that leverages Unity Humanoid Model systems instead. To facilitate this we have made a basic package manager accessible workflow that can automatically configure a model, allow for adjustments, and build it into an assetbundle for use in your project. 
 
 Requirements
 -
