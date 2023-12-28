@@ -6,6 +6,8 @@
 
 * For documentation on the API see [ModelReplacementAPI-Methods-and-Functionality](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/ModelReplacementAPI-Methods-and-Functionality)
 
+* For a list of example projects, [see this page.](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/Examples)
+
 Frequently Asked Questions
 -
 Q: Why am I getting these errors? 
