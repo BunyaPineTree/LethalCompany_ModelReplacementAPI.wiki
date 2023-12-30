@@ -4,6 +4,7 @@ After seeing that the boneMap.json method was simply too cumbersome and confusin
 Requirements
 -
 * The [Unity 2022.3.9f1 editor](https://unity.com/releases/editor/whats-new/2022.3.9)
+* [Git installed.](https://git-scm.com/downloads)
 * A rigged 3D model with human shaped armature, preferably as FBX
 
 Workflow and Model Setup
