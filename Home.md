@@ -1,8 +1,6 @@
 # Welcome to the LethalCompany_ModelReplacementAPI wiki!
 
-* For a guide on using the unity workflow See [Using the Unity Workflow](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/Using-the-Unity-Workflow)
-
-* For a very brief guide on how to use your assetbundle to refactor the miku example mod, see [Project Setup](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/Project-Setup)
+* For a full guide on using the unity workflow and generating a mod from the SDK See [Using the Unity Workflow](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/Using-the-Unity-Workflow)
 
 * For documentation on the API see [ModelReplacementAPI-Methods-and-Functionality](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/ModelReplacementAPI-Methods-and-Functionality)
 
