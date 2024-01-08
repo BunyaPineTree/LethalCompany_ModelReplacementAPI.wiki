@@ -1,13 +1,12 @@
-# Using the ModelReplacementAPI Unity Workflow
-After seeing that the boneMap.json method was simply too cumbersome and confusing for some, and also that there was little chance of non-humanoid character mods working well, it was decided to get rid of the bonemaps and switch over to a system that leverages Unity Humanoid Model systems instead. To facilitate this we have made a basic package manager accessible workflow that can automatically configure a model, allow for adjustments, and build it into an assetbundle for use in your project. 
 
+# Using the ModelReplacementSDK Unity Workflow
 Requirements
 -
 * The [Unity 2022.3.9f1 editor](https://unity.com/releases/editor/whats-new/2022.3.9)
 * [Git installed.](https://git-scm.com/downloads)
 * A rigged 3D model with human shaped armature, preferably as FBX
 
-Workflow and Model Setup
+Model Setup
 -
 After you have installed the unity editor and created a new 3D HDRP project, (it is important that it is HDRP) enter the package manager via the `Window/Package Manager` button on your taskbar. Click on the + in the upper left, and click `Add package from git URL..`
 <p align="center">
@@ -37,7 +36,7 @@ Select the settings `Animation Type: Humanoid` and `Avatar Definition: Create Fr
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img4.png">
 </p>
 
-Ensure that all of your bones are correctly mapped to the avatar. In the Scout's case the head wasn't mapped correctly, and required correction. 
+Ensure that all of your bones are correctly mapped to the avatar. In the Scout's case the head wasn't mapped correctly, the fingertips on the left hand were backwards, and the head needed to be tilted to eye level, which all needed to be corrected.  
 
 <p align="center">
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img5.png">
@@ -49,20 +48,19 @@ Additionally, ensure that your model is in a T-pose (rather than A-Pose) with pa
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img202.png">
 </p>
 
-Once finished click Apply and exit. Drag your model out of the hierarchy view back into the Assets section to create a new prefab of your model. Preparation is complete and you can now configure your model for use in ModelReplacementAPI. Select your model's prefab in the hierarchy view and click `ModelReplacementAPI/Setup Model`.
+Once finished click Apply and exit. Drag your model out of the hierarchy view back into the Assets section to create a new prefab of your model. Preparation is complete and you can now configure your model for use in ModelReplacementAPI. Select your model's prefab in the hierarchy view and click `ModelReplacementSDK/Setup Model`.
 
 <p align="center">
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img6.png">
 </p>
 
 This will do the following
-* Places a `ModelReplacementAPI Properties` component on your model, it can be found next to the animator.
+* Places a `Model Replacement Properties` component on your model, it can be found next to the animator.
 * Places a `Rotation Offset` component on each HumanBodyBone on your model (these are the same bones as in your humanoid avatar) so long as it has a corresponding bone on the base game player model.  
 * Instantiates two different version of the base game player prefab, and a circular base and indicator to help in positioning your model. 
 * Rescales your model to the same height as the base game player prefab.
 * Automatically sets position offset and rotation offsets for all of the human bones on your model.
-* __**(Note that these images were taken before we learned how to map hand rotations correctly. Your model's hands should not look like this, but the vast majority of this guide is still relevant.)**__
- 
+ * **Note that due to an unknown bug it doesn't automatically set your position offset. Press `Reinitialize` to offset correctly, however if your model doesn't have a "Toe" bone, it still may be incorrect and need manual modification**
 <p align="center">
   <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img7.png">
 </p>
@@ -73,7 +71,7 @@ At this point you can manually
 
 This can be achieved in the following ways:
 
-* When you have the gameobject that holds the `ModelReplacementAPI Properties` component selected, the handles are overridden to set player model and item offsets.  
+* When you have the gameobject that holds the `Model Replacement Properties` component selected, the handles are overridden to set player model and item offsets.  
 
   * When in position mode, you can adjust the model's positional offset and the item's positional offset. 
 
@@ -81,11 +79,7 @@ This can be achieved in the following ways:
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img8.png">
 </p>
 
-  * ~~When in rotation mode, you can adjust the item's rotational offset.~~ Item rotation offsets are currently disabled, however item rotation is managed via script in game. In the future we may set item specific rotation offsets for fine tuning. 
-
-<p align="center">
-  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img9.png">
-</p>
+  * Item rotation offsets are currently disabled and managed via script in game. In the future we may set item specific rotation offsets for fine tuning. 
 
   * When in scale mode, you will be able to adjust your model's scale in proportion to the scavenger.
 
@@ -99,53 +93,94 @@ This can be achieved in the following ways:
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img11.png">
 </p>
 
-* To adjust bone rotation offsets, navigate to the bone you want to adjust in the Hierarchy view and rotate it with the overridden rotation handle, or set it manually in the `Rotation Offset` component if the handle doesn't work well for your model.
+* To adjust bone rotation offsets, navigate to the bone you want to adjust in the Hierarchy view and rotate it with the overridden rotation handle, or set it manually in the `Rotation Offset` component. It is recommended that you try setting it manually, as the rotation handles are currently not functioning well. 
 
 <p align="center">
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img12.png">
 </p>
 
-**(This section has been outdated since we figured out how to map hand rotations, but may still be useful so I will leave it in)**
+Features of the `ModelReplacementAPI Properties` Component
 -
-* Adjusting hand bone rotations is done in the same way as all others, but requires special note. If you click on the `Render Player` bool on your `ModelReplacementAPI Properties` component it will render the player prefab whose pose you are copying. You want your hands and fingers to have the same orientation as the copied player model's hands, with palms facing forward and thumbs upwards.
-  * Despite the fact that the third segment of your fingers will not have have a `Rotation Offset`(Because the base game model only has two segments) you may still need to modify its rotation to make things work. 
-  * Note that if your unity project does not have HDRP shaders setup the player prefab, and item, will be purple
-
 <p align="center">
-  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img13.png">
+  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img206.png">
 </p>
 
-  * As a tip, in my experience whatever is wrong with one finger is wrong with all of them. You can modify all of your fingers on a hand at once by manually editing the `Rotation Offset` to see what works, though the thumb will likely be different. 
+1. Sets the position offset of your entire model with respect to the player model.
+2. Sets your model scale with respect to the player model's scale. 
+3. If checked, this will except your model from the Lethal Company post process. This is recommended for models that utilize cell shading, as the heavy posterization used in game does not work well with cell shading. 
+4. this sets your item positional offset. There is no good way to see exactly what items will look like from the editor, and it is recommended that you verify this in game.
+5. This is the Project Scriptable Object that handles assetbundle build locations and can generate mod files. It is recommended that you use this instead of just building an assetbundle. 
+6. This is the name of your prefab. This must be unique if you have multiple models in your project or assetbundle. 
+7. This will build your assetbundle or project.
+8. This renders the player that your model is bound to. It can verify your position offset being correct. 
+9. This renders the held item. 
+10.This will reinitialize all of your offsets if something went astray.  
 
-<p align="center">
-  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img14.png">
-</p>
-
-* After you are satisfied with your model's hands you can enter play mode to see how they will look in game 
-
-<p align="center">
-  <img width="40%" height="40%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img15.png">
-<img width="40%" height="40%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img16.png">
-</p>
-
-
-
-* The player is going to take on a wonky pose in play mode, but you can click 'Render Player` to verify that your model replacement is in the same pose. Note that changes made in play mode do not carry over after you exit play mode. 
-
-Packaging for use in Visual Studio
+Creating a Project
 -
-Finally it is time to put your model in an assetbundle. The unitypackage comes built in with the ability to create them, so there is no need to download an additional script. 
-On your `ModelReplacementAPI Properties` component fill in your Asset Bundle Name, and add something (like Prefab) to the end of your Asset Name to ensure there are no collisions when you access it in your mod. After that is done click the build assetbundles button. 
+As mentioned in the previous section, it is recommended that you use a project scriptable object to handle assetbundle creation. If you currently have a working project, it will allow you to post changes to your visual studio build immediately without moving assetbundles, and if you are just starting this is the only automated way of creating a mod with ModelReplacementAPI.
+
+First right click on the Assets section of the unity editor and navigate the menus to create your project like so. The name is not important. 
 
 <p align="center">
-  <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img17.png">
+  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img207.png">
 </p>
 
-Your assetbundle will be placed in `Assets/AssetBundles`, and your configured prefab will be placed in `Assets/ModelReplacementSDK/AssetsToBuild`
-See [the page on Visual Studio](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/Project-Setup) for a brief walkthrough on how to use your assetbundle in the example project. 
+This will create a scriptable object with the following properties:
+
+<p align="center">
+  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img208.png">
+</p>
+
+1. Self explanatory. If you are generating a ModelReplacementAPI mod then there is no reason to change this name, as it will be embedded and won't interfere with other assetbundles, but if you already have a working project, or don't intend to embed your assetbundle into your mod dll then change this to the appropriate name.
+2. This is the path to your project. If you have a working mod this will be the directory your assetbundle is in, if you are generating a mod then don't worry about it, a file explorer window will open when you generate your mod where you will be able to create and select the directory. 
+3. This is the directory to your Lethal Company folder, and only needs to be changed if your game is not in the default C: drive. Regardless it will be requested on Build if the directory does not exist.
+4. This will build your project. It will place your assetbundle at the Project Path, and generate a project if requested 
+5. If checked, this will generate a project on build
+
+Using your Project
+-
+In order for a model replacement to be bound to a project it must have that project in its Project field. This can be achieved by dragging your Project Scriptable Object to the Project field of a model's `ModelReplacementAPI Properties` Component, like so.
+
+<p align="center">
+  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img209.png">
+</p>
+
+This will also place your prefab in a `Scene Prefabs` section on your Project, which is the easiest way to identify which prefabs are bound to a project. 
+
+<p align="center">
+  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img210.png">
+</p>
+
+At this point if you have a working mod and only need to update your assetbundle all that is needed is setting the correct Project Path location and pressing `Build Project`
+
+If you are just starting and wish to create a new ModelReplacementAPI mod, check the `Generate New Project On Build` box, and fill in the following details: 
+
+<p align="center">
+  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img211.png">
+</p>
+
+1. This is your mod's unique identifier that differentiates it from every other mod in bepinex and thunderstore. Pick something descriptive with little chance of collision, such as `com.{yourName}.{yourModName}`
+2. This is your mod's name as it will be seen on Thunderstore.
+3. This is a short description of what your mod does. 
+4. This allows you to choose your mod's namespace in Visual studio, however is not remotely necessary.  
+
+Once all these details are set you can click `Build Project`. If you haven't set a Project Path at this point it will request a path via File Explorer, and if you haven't updated your LC Path it will detect whether the standard LC Path exists, and request that you enter the correct one if it is missing. 
+
+The following files will be generated at your requested location.
+<p align="center">
+  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img212.png">
+</p>
+
+ You now need to go to [the ModelReplacementAPI releases page](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/releases), download the latest release `ModelReplacementAPI.dll`, and place it in your project location
  
+Finally, double click on the .csproj file to open it in Visual Studio or your IDE of choice, and build it like below
 
+<p align="center">
+  <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img213.png">
+</p>
 
+Your mod's .dll will be copied to the Build Folder, which also contains everything else needed to create a thunderstore compliant .zip folder. Don't forget to replace `icon.png` and modify `README.md` to your liking.
 
 
 
