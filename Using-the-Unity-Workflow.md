@@ -113,8 +113,8 @@ Features of the `ModelReplacementAPI Properties` Component
 6. This is the name of your prefab. This must be unique if you have multiple models in your project or assetbundle. 
 7. This will build your assetbundle or project.
 8. This renders the player that your model is bound to. It can verify your position offset being correct. 
-9. This renders the held item. 
-10.This will reinitialize all of your offsets if something went astray.  
+9. This renders the held item.
+10. This will reinitialize all of your offsets if something went astray.  
 
 Creating a Project
 -
