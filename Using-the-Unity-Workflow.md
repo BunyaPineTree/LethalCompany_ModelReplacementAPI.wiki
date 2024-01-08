@@ -182,6 +182,8 @@ Finally, double click on the .csproj file to open it in Visual Studio or your ID
 
 Your mod's .dll will be copied to the Build Folder, which also contains everything else needed to create a thunderstore compliant .zip folder. Don't forget to replace `icon.png` and modify `README.md` to your liking.
 
-
+Some Other Details for Larger Mods
+-
+The generated project will include a BodyReplacement class for each included prefab, but will only assign the first model to replace the default suit. It also includes basic config options for that first model. For any complex functionality like multiple model replacements or texture changes per suit, see the wiki Examples page. 
 
 
