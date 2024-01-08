@@ -1,3 +1,4 @@
+# **This page will be left in for now, but note that it is completely outdated given the ability to generate mods using the SDK**
 # Setting Up A New VS Project
 It is assumed that you already have an assetbundle built from the [unity workflow](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/wiki/Using-the-Unity-Workflow)
 - Start by cloning [the Miku example mod](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/tree/main/HatsuneMikuModelReplacement) or [the entire repository](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI) 
