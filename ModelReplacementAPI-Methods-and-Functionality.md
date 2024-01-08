@@ -11,6 +11,10 @@ Registry Methods
   - Registers a model replacement to be worn by all players, irrespective of whether the suit they are wearing has been registered. This likely only has use a debug function. Note that only one override can be registered, and any further attempts will print an error to console.
 - `RegisterModelReplacementException(Type type)`
   - Registers a model replacement to be excepted from all above logic. Any player wearing a model replacement that has been registered as an exception will have to be removed or changed manually via the mod producer.
+- `RegisterPlayerBlackList(PlayerControllerB player, bool blackListed)`
+  - Registers a player's steam ID to a blacklist that will prevent them from being assigned model replacements via this API.
+- `RegisterPlayerBlackList(ulong steamID, bool blackListed)`
+  - Registers a steam ID to a blacklist that does the same as above.
 
 Besides the registry methods, ModelReplacementAPI also has base methods for more complex mods that want to implement model replacement logic themselves. Any model replacement that the mod maker wants to handle manually must be registered as an exception, otherwise it will be overwritten on the next call of `Update()` 
 
@@ -18,8 +22,12 @@ Base Methods
 -
 - `SetPlayerModelReplacement(PlayerControllerB player, Type type)`
   - Sets the given player to a given model replacement. Note that this will do nothing if the player's current model replacement is of the same type as given, and if their suit name has not changed. If the player puts on a different suit while their model replacement type remains the same, their active model replacement will be destroyed and replaced. This is to account for mods that want to apply the suit textures to their model replacement.
+- `GetPlayerModelReplacement(PlayerControllerB player, out BodyReplacementBase modelReplacement)`
+  - Returns true if the player has a model replacement, and false otherwise. Optionally provides the BodyReplacementBase as an out parameter.
 - `RemovePlayerModelReplacement(PlayerControllerB player)`
-  - Does as advertised.  
+  - Does as advertised. 
+- `ResetPlayerModelReplacement(PlayerControllerB player)`
+  - Destroys and instantiates any existing model replacement on the provided player.
 
 Example Use
 -
