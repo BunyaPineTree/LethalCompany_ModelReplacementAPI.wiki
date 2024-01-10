@@ -43,7 +43,7 @@ To account for lobbies adding additional suits that they don't have access to, t
 ```
 ModelReplacementAPI.RegisterModelReplacementDefault(typeof(ScoutReplacement));
 ```
-It is also possible to mix and match mods with config options to set which suits are registered to what. An example of this can be found at the [Miku Example Mod](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/HatsuneMikuModelReplacement/Plugin.cs)
+It is also possible to mix and match mods with config options to set which suits are registered to what. An example of this can be found at the [Miku Example Mod](https://github.com/BunyaPineTree/LC_Miku)
 
 Some examples of mods that would have to implement custom logic with `RegisterModelReplacementException(Type type)`
 - A mod that wants to add a bloodstained variant for their character. this can be achieved by registering their base model and variant model as exceptions, and switching between the two when a script detects a character is bloodstained. 
