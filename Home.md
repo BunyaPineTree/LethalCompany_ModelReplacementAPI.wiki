@@ -8,42 +8,20 @@
 
 Frequently Asked Questions
 -
-Q: Why am I getting these errors? 
-<p align="center">
-  <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img203.png">
-</p>
+Q: Why is my screen red and black in game?\
+A: There is a camera somewhere on your model that is taking focus from the in game camera. Either delete or disable it, and rebuild your assetbundle afterwards.
 
-A: Your project doesn't have a reference to ModelReplacementAPI. Make sure a copy of the most recent `ModelReplacementAPI.dll` is in your VS project directory, and these lines are in your .csproj's reference ItemGroup
-```xml
-<Reference Include="ModelReplacementAPI">
-  <HintPath>ModelReplacementAPI.dll</HintPath>
-</Reference>
-```
+Q: How do I add multiple models to a single assetbundle?\
+A: Every prefab that you link to a Model Replacement Project will be built into the same assetbundle. Link all of the models you want added, and regenerate your project. (Note that this will overwrite your work if you do it in the same location) And all of the model replacement classes will be setup in `bodyReplacements.cs`
 
-If you want to work on a fork of ModelReplacementAPI alongside your mod, make sure you have these lines in your .csproj instead, and that the ModelReplacementAPI project is loaded alongside your mod's project in the correct directory.
+Q: How do I use this mod with MoreSuits?\
+A: First of all setup all of your suit pngs in your moresuits folder. These can be as simple as the same base texture with the name `MySuit.png`, but you are free to recolor them to differentiate your suit on the rack. If you don't plan on adding a config and only want to use your provided suit for the model replacement, the answer is as simple as deleting everything relating to the config in your `plugin.cs` and adding the line 
+```ModelReplacementAPI.RegisterSuitModelReplacement("MySuit", typeof(MySuitClass));``` to your plugin `Awake()`. If you want to keep the config, all you have to do is change the default value of your suit replacement names from `"Default,Orange suit"` to `"MySuit"` Don't forget to add dependencies to the MoreSuits mod.
 
-```xml
-<ItemGroup>
-  <ProjectReference Include="..\ModelReplacementAPI\ModelReplacementAPI.csproj" />
-</ItemGroup>
-```
+Q: Why am I getting this error?\
+![image](https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/assets/63533840/2006d8f4-c249-4878-8193-02c1579fe40b)\
+A: You need to install ModelReplacementAPI.dll from the releases section, or off thunderstore, and place it in your folder next to your .csproj
 
+Q: When I open my .csproj in visual studio it doesn't have a build button\
+A: You need to install the c# package on visual studio
 
-Q: Why am I getting these errors? 
-<p align="center">
-  <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img204.png">
-</p>
-
-A: Your project's ModelReplacementAPI project has an incorrect lethal company path. By default the path is:
-```xml
-<LethalCompanyPath>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\</LethalCompanyPath>
-```
-but you will have to change this in the .csproj if your location is different. If you aren't running a fork delete the ModelReplacementAPI project and simply reference `ModelReplacementAPI.dll` instead. 
-
-
-Q: Why am I getting these errors? 
-<p align="center">
-  <img width="90%" height="90%" src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img205.png">
-</p>
-
-A: Your project's ModelReplacementAPI project doesn't have a Libraries folder with dlls for supported soft-dependencies next to the ModelReplacementAPI folder. If you aren't running a fork delete the ModelReplacementAPI project and simply reference `ModelReplacementAPI.dll` instead. 
