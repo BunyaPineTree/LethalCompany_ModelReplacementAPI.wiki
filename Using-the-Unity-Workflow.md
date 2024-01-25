@@ -4,7 +4,13 @@ Requirements
 -
 * The [Unity 2022.3.9f1 editor](https://unity.com/releases/editor/whats-new/2022.3.9)
 * [Git installed.](https://git-scm.com/downloads)
+* Visual Studio or other IDE with the C# package installed
 * A rigged 3D model with human shaped armature, preferably as FBX
+
+Notes
+-
+* You will have to restart your computer after installing Git otherwise the package won't install in Unity.
+* You must have the C# package installed in your IDE, otherwise you won't be able to build your mod.
 
 Model Setup
 -
