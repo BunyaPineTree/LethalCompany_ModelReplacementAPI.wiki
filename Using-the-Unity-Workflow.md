@@ -138,7 +138,7 @@ This will create a scriptable object with the following properties:
   <img  src="https://github.com/BunyaPineTree/LethalCompany_ModelReplacementAPI/blob/main/Wiki_Img/img208.png">
 </p>
 
-1. Self explanatory. If you are generating a ModelReplacementAPI mod then there is no reason to change this name, as it will be embedded and won't interfere with other assetbundles, but if you already have a working project, or don't intend to embed your assetbundle into your mod dll then change this to the appropriate name.
+1. Self explanatory. You must give your assetbundle a unique name. Unity cannot have multiple assetbundles loaded with the same name, and if you do not change your assetbundle's name then it will conflict with every other mod using the name templatebundle. 
 2. This is the path to your project. If you have a working mod this will be the directory your assetbundle is in, if you are generating a mod then don't worry about it, a file explorer window will open when you generate your mod where you will be able to create and select the directory. 
 3. This is the directory to your Lethal Company folder, and only needs to be changed if your game is not in the default C: drive. Regardless it will be requested on Build if the directory does not exist.
 4. This will build your project. It will place your assetbundle at the Project Path, and generate a project if requested 
