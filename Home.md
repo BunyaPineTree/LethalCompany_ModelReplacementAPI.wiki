@@ -25,6 +25,6 @@ A: You need to install ModelReplacementAPI.dll from the releases section, or off
 Q: When I open my .csproj in visual studio it doesn't have a build button\
 A: You need to install the c# package on visual studio
 
-Q: When I import my model into the SDK, why is it sideways? 
+Q: When I import my model into the SDK, why is it sideways?\
 A: We don't know why, but supposedly you can fix this by renaming your model. 
 
